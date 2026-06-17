@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CS 学习路线规划 — 发现你的方向</title>
+    <link rel="stylesheet" href="static/css/style.css">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="nav-container">
+            <a href="index.html" class="nav-logo">🎓 CS 学习路线</a>
+            <div class="nav-links">
+                <a href="index.html">首页</a>
+                <a href="all_tracks.html">浏览方向</a>
+            </div>
+        </div>
+    </nav>
+
+    <main class="main-content">
+        <div class="hero">
+            <h1>🚀 发现你的计算机学习之路</h1>
+            <p class="hero-subtitle">告诉我们你的兴趣和基础，为你规划最适合的学习路线</p>
+        </div>
+
+        <div class="form-container">
+            <form action="result.html" method="GET" class="survey-form" onsubmit="return validateForm()">
+                <!-- 姓名 -->
+                <div class="form-group">
+                    <label for="name" class="form-label">你的名字 <span class="optional">(选填)</span></label>
+                    <input type="text" id="name" name="name" class="form-input" placeholder="如何称呼你？">
+                </div>
+
+                <!-- 年级 -->
+                <div class="form-group">
+                    <label class="form-label">当前年级 <span class="required">*</span></label>
+                    <div class="card-select" data-name="grade">
+                        <label class="card-option">
+                            <input type="radio" name="grade" value="freshman" required>
+                            <span class="card-content">
+                                <span class="card-icon">📘</span>
+                                <span class="card-title">大一</span>
+                            </span>
+                        </label>
+                        <label class="card-option">
+                            <input type="radio" name="grade" value="sophomore">
+                            <span class="card-content">
+                                <span class="card-icon">📗</span>
+                                <span class="card-title">大二</span>
+                            </span>
+                        </label>
+                        <label class="card-option">
+                            <input type="radio" name="grade" value="junior" checked>
+                            <span class="card-content">
+                                <span class="card-icon">📙</span>
+                                <span class="card-title">大三</span>
+                            </span>
+                        </label>
+                        <label class="card-option">
+                            <input type="radio" name="grade" value="senior">
+                            <span class="card-content">
+                                <span class="card-icon">📕</span>
+                                <span class="card-title">大四</span>
+                            </span>
+                        </label>
+                        <label class="card-option">
+                            <input type="radio" name="grade" value="master1">
+                            <span class="card-content">
+                                <span class="card-icon">📓</span>
+                                <span class="card-title">研一</span>
+                            </span>
+                        </label>
+                        <label class="card-option">
+                            <input type="radio" name="grade" value="master2">
+                            <span class="card-content">
+                                <span class="card-icon">📔</span>
+                                <span class="card-title">研二</span>
+                            </span>
+                        </label>
+                    </div>
+                </div>
+
+                <!-- 感兴趣的方向 -->
+                <div class="form-group">
+                    <label class="form-label">感兴趣的专业方向 <span class="required">*</span> <span class="hint">(可多选)</span></label>
+                    <div class="card-select multi" data-name="interests">
+                        <label class="card-option">
+                            <input type="checkbox" name="interests" value="人工智能">
+                            <span class="card-content">
+                                <span class="card-icon">🤖</span>
+                                <span class="card-title">人工智能</span>
+                                <span class="card-desc">机器学习、深度学习、大模型</span>
+                            </span>
+                        </label>
+                        <label class="card-option">
+                            <input type="checkbox" name="interests" value="Web开发">
+                            <span class="card-content">
+                                <span class="card-icon">🌐</span>
+                                <span class="card-title">Web 开发</span>
+                                <span class="card-desc">前端、后端、全栈</span>
+                            </span>
+                        </label>
+                        <label class="card-option">
+                            <input type="checkbox" name="interests" value="网络安全">
+                            <span class="card-content">
+                                <span class="card-icon">🔒</span>
+                                <span class="card-title">网络安全</span>
+                                <span class="card-desc">渗透测试、CTF、逆向</span>
+                            </span>
+                        </label>
+                        <label class="card-option">
+                            <input type="checkbox" name="interests" value="数据科学">
+                            <span class="card-content">
+                                <span class="card-icon">📊</span>
+                                <span class="card-title">数据科学</span>
+                                <span class="card-desc">数据分析、大数据、BI</span>
+                            </span>
+                        </label>
+                        <label class="card-option">
+                            <input type="checkbox" name="interests" value="软件工程">
+                            <span class="card-content">
+                                <span class="card-icon">⚙️</span>
+                                <span class="card-title">软件工程</span>
+                                <span class="card-desc">架构设计、系统设计</span>
+                            </span>
+                        </label>
+                        <label class="card-option">
+                            <input type="checkbox" name="interests" value="游戏开发">
+                            <span class="card-content">
+                                <span class="card-icon">🎮</span>
+                                <span class="card-title">游戏开发</span>
+                                <span class="card-desc">Unity、Unreal、图形学</span>
+                            </span>
+                        </label>
+                        <label class="card-option">
+                            <input type="checkbox" name="interests" value="嵌入式">
+                            <span class="card-content">
+                                <span class="card-icon">🔧</span>
+                                <span class="card-title">嵌入式系统</span>
+                                <span class="card-desc">单片机、IoT、驱动开发</span>
+                            </span>
+                        </label>
+                        <label class="card-option">
+                            <input type="checkbox" name="interests" value="云计算">
+                            <span class="card-content">
+                                <span class="card-icon">☁️</span>
+                                <span class="card-title">云计算与 DevOps</span>
+                                <span class="card-desc">K8s、Docker、云原生</span>
+                            </span>
+                        </label>
+                    </div>
+                    <div id="interests-error" class="form-error" style="display:none;">请至少选择一个感兴趣的方向</div>
+                </div>
+
+                <!-- 编程基础 -->
+                <div class="form-group">
+                    <label class="form-label">编程基础 <span class="required">*</span></label>
+                    <div class="card-select" data-name="experience">
+                        <label class="card-option">
+                            <input type="radio" name="experience" value="none" checked>
+                            <span class="card-content">
+                                <span class="card-icon">🌱</span>
+                                <span class="card-title">零基础</span>
+                                <span class="card-desc">还没系统学过编程</span>
+                            </span>
+                        </label>
+                        <label class="card-option">
+                            <input type="radio" name="experience" value="one_lang">
+                            <span class="card-content">
+                                <span class="card-icon">🌿</span>
+                                <span class="card-title">学过一门语言</span>
+                                <span class="card-desc">掌握 Python / C / Java 等</span>
+                            </span>
+                        </label>
+                        <label class="card-option">
+                            <input type="radio" name="experience" value="project">
+                            <span class="card-content">
+                                <span class="card-icon">🌳</span>
+                                <span class="card-title">做过小项目</span>
+                                <span class="card-desc">有独立或团队开发经验</span>
+                            </span>
+                        </label>
+                        <label class="card-option">
+                            <input type="radio" name="experience" value="intern">
+                            <span class="card-content">
+                                <span class="card-icon">🏢</span>
+                                <span class="card-title">有实习经验</span>
+                                <span class="card-desc">在公司的实际开发经历</span>
+                            </span>
+                        </label>
+                    </div>
+                </div>
+
+                <!-- 学习风格 -->
+                <div class="form-group">
+                    <label class="form-label">偏好的学习方式 <span class="required">*</span></label>
+                    <div class="card-select" data-name="style">
+                        <label class="card-option">
+                            <input type="radio" name="style" value="theory" checked>
+                            <span class="card-content">
+                                <span class="card-icon">📖</span>
+                                <span class="card-title">理论优先</span>
+                                <span class="card-desc">先把原理吃透再动手</span>
+                            </span>
+                        </label>
+                        <label class="card-option">
+                            <input type="radio" name="style" value="project">
+                            <span class="card-content">
+                                <span class="card-icon">🛠️</span>
+                                <span class="card-title">项目驱动</span>
+                                <span class="card-desc">边做项目边学习</span>
+                            </span>
+                        </label>
+                        <label class="card-option">
+                            <input type="radio" name="style" value="leetcode">
+                            <span class="card-content">
+                                <span class="card-icon">💪</span>
+                                <span class="card-title">刷题导向</span>
+                                <span class="card-desc">通过算法题巩固提升</span>
+                            </span>
+                        </label>
+                    </div>
+                </div>
+
+                <!-- 提交按钮 -->
+                <div class="form-submit">
+                    <button type="submit" class="btn-primary">
+                        🎯 查看我的学习路线
+                    </button>
+                </div>
+            </form>
+        </div>
+    </main>
+
+    <footer class="footer">
+        <div class="footer-container">
+            <p>🎓 CS 学习路线规划器 — 为计算机专业学生量身定制</p>
+            <p class="footer-sub">找到你的方向，开始你的旅程</p>
+        </div>
+    </footer>
+
+    <script src="data/roadmaps.js"></script>
+    <script src="static/js/main.js"></script>
+</body>
+</html>
