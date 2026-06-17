@@ -1,0 +1,14 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "three",
+  "compatibility_date": "2026-06-17",
+  "observability": {
+    "enabled": true
+  },
+  "assets": {
+    "directory": "202550100115何笑文"
+  },
+  "compatibility_flags": [
+    "nodejs_compat"
+  ]
+}
